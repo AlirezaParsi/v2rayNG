@@ -69,14 +69,13 @@ jobs:
       with:
         go-version-file: 'AndroidLibXrayLite/go.mod'
 
-    - name: Build libv2ray with patched xray-core
+    - name: Build libv2ray with xray-core main (splice stats fix, not released yet)
       run: |
-        git clone --depth 1 -b build/splice-final https://github.com/AlirezaParsi/Xray-core.git xray-src
         cd AndroidLibXrayLite
         go install golang.org/x/mobile/cmd/gomobile@latest
         export PATH=$PATH:~/go/bin
         export ANDROID_NDK_HOME=$NDK_HOME
-        go mod edit -replace github.com/xtls/xray-core=../xray-src
+        go get github.com/xtls/xray-core@300ad0195c9925678e2f490451c48fb2a51689c1
         mkdir -p assets data
         bash gen_assets.sh download
         cp -v data/*.dat assets/
